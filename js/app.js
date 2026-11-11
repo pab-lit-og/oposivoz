@@ -69,10 +69,36 @@ function cargarVoces() {
 }
 const vozElegida = () => VOCES.find((v) => v.name === CONF.voz) || VOCES[0] || null;
 
-let turno = 0, corte = null;
+// ---- voz neuronal: audio pregrabado (Álvaro, Chatterbox) por trozo de texto; si falta algún trozo, voz del dispositivo
+let AUDIO = new Set();
+function hashTexto(t) {   // mismo cálculo que herramientas/locutar.py (dos FNV-1a de 32 bits)
+  let h1 = 0x811c9dc5, h2 = (0x01000193 ^ 0x9e3779b9) >>> 0;
+  for (let i = 0; i < t.length; i++) {
+    const c = t.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 0x01000193) >>> 0;
+    h2 = Math.imul(h2 ^ c, 0x85ebca6b) >>> 0;
+    h2 = (h2 ^ (h2 >>> 13)) >>> 0;
+  }
+  return h1.toString(16).padStart(8, "0") + h2.toString(16).padStart(8, "0");
+}
+fetch("audio/indice.json").then((r) => (r.ok ? r.json() : [])).then((l) => { AUDIO = new Set(l); }).catch(() => {});
+const hayAudio = (trozos) => AUDIO.size > 0 && trozos.length > 0 && trozos.every((t) => AUDIO.has(hashTexto(t)));
+const nuevoAudio = (t) => { const a = new Audio(`audio/${hashTexto(t)}.m4a`); a.preload = "auto"; a.preservesPitch = true; return a; };
+
+let turno = 0, corte = null, sonando = null;
 function cortarVoz() {
   if (corte) { const c = corte; corte = null; c("cortado"); }
+  if (sonando) { try { sonando.pause(); } catch { /* ya parado */ } sonando = null; }
   if (HAY_VOZ) speechSynthesis.cancel();
+}
+function tocar(a) {
+  return new Promise((ok) => {
+    corte = ok; sonando = a;
+    a.playbackRate = CONF.vel;
+    a.onended = () => ok("fin");
+    a.onerror = () => ok("error");
+    a.play().catch(() => ok("error"));
+  });
 }
 // Dice las frases en orden. Devuelve "fin", o "cortado" si otra frase o una orden lo interrumpe.
 async function hablar(trozos) {
@@ -81,8 +107,24 @@ async function hablar(trozos) {
   const mio = ++turno;
   E.hablando = true; estado("habla");
   try {
+    trozos = trozos || [];
+    if (hayAudio(trozos)) {
+      let sig = nuevoAudio(trozos[0]);
+      for (let i = 0; i < trozos.length; i++) {
+        if (turno !== mio) return "cortado";
+        E.sonandoAntes = E.sonando; E.sonando = trozos[i];
+        const a = sig;
+        sig = i + 1 < trozos.length ? nuevoAudio(trozos[i + 1]) : null;   // el siguiente se va cargando mientras suena este
+        const fin = await tocar(a);
+        if (turno === mio) { corte = null; sonando = null; }
+        if (fin === "cortado") return "cortado";
+        if (fin === "error") { trozos = trozos.slice(i); break; }          // fallo de red: sigue con la voz del dispositivo
+        if (i + 1 === trozos.length) return "fin";
+        await new Promise((r) => setTimeout(r, 90 / CONF.vel));
+      }
+    }
     if (!HAY_VOZ) return "fin";
-    for (const t of trozos || []) {
+    for (const t of trozos) {
       if (turno !== mio) return "cortado";
       E.sonandoAntes = E.sonando; E.sonando = t;
       const fin = await new Promise((ok) => {
@@ -259,7 +301,7 @@ async function preguntar() {
   pintarPregunta();
   const saludo = E.saludo ? [E.saludo] : [];
   E.saludo = "";
-  if ((await hablar([...saludo, `Pregunta ${E.numero}, de ${ley(x.ley).corto}.`, ...x.voz])) === "fin" && E.actual === x && !E.respondida) esperar();
+  if ((await hablar([...saludo, `Pregunta ${E.numero}.`, `${ley(x.ley).corto}.`, ...x.voz])) === "fin" && E.actual === x && !E.respondida) esperar();
 }
 
 // tras leer la pregunta: si en 30 s no dices nada, un recordatorio (una vez)
