@@ -44,7 +44,7 @@
       mostrar: lk.display_key || `****-${clave.slice(-6)}`, comprobada: ahora.toISOString() };
   }
 
-  // Activa la clave en este navegador. Devuelve { licencia } o { error: "config" | "clave" | "limite" | "red" | "revocada" }.
+  // Activa la clave en este navegador. Devuelve { licencia } o { error: "config" | "clave" | "limite" | "red" | "servidor" | "revocada" }.
   async function activar(clave, cfg, { fetch: f = globalThis.fetch, ahora = new Date(), etiqueta = "OposiVoz en el navegador" } = {}) {
     clave = String(clave || "").trim();
     if (!cfg.organizacion) return { error: "config" };
@@ -53,6 +53,7 @@
     const act = await llamar(cfg, "activate", { ...base, label: etiqueta.slice(0, 80) }, f);
     if (act.status === 0) return { error: "red" };
     if (act.status === 404 || act.status === 422) return { error: "clave" };
+    if (act.status >= 500 || act.status === 429) return { error: "servidor" };
     let lic;
     if (act.status === 200 && act.datos && act.datos.license_key) {
       lic = desdeClave(act.datos.license_key, clave, act.datos.id, ahora);
@@ -60,6 +61,7 @@
       // 403: o se ha llegado al límite de dispositivos, o la clave no usa activaciones. Lo dice la validación.
       const val = await llamar(cfg, "validate", base, f);
       if (val.status === 0) return { error: "red" };
+      if (val.status >= 500 || val.status === 429) return { error: "servidor" };
       if (val.status !== 200 || !val.datos) return { error: "clave" };
       if (val.datos.limit_activations) return { error: "limite" };
       lic = desdeClave(val.datos, clave, null, ahora);
@@ -90,7 +92,8 @@
     return !!lic && ahora - new Date(lic.comprobada) > COMPROBAR_CADA_H * 36e5;
   }
 
-  // Libera el hueco de este dispositivo (para pasar la clave a otro). Lo que diga Polar da igual: aquí se olvida.
+  // Libera el hueco de este dispositivo (para pasar la clave a otro). Lo que diga Polar da igual.
+  // Solo avisa a Polar: la copia local (localStorage «oposivoz.licencia») la borra quien llama (app.js, guardarLicencia(null)).
   async function quitar(lic, cfg, { fetch: f = globalThis.fetch } = {}) {
     if (lic && lic.activacion) {
       await llamar(cfg, "deactivate", { key: lic.clave, organization_id: cfg.organizacion, activation_id: lic.activacion }, f);
@@ -102,6 +105,7 @@
     clave: "Esa clave no existe. Cópiala tal cual del correo de Polar.",
     limite: "Esa clave ya está activada en el máximo de dispositivos. Quítala de alguno desde el enlace de tu correo.",
     red: "No hay conexión con Polar. Prueba en un momento.",
+    servidor: "Polar no responde ahora mismo (fallo suyo, no de tu clave). Prueba en unos minutos.",
     revocada: "Esa clave ya no está activa (suscripción cancelada o reembolsada).",
   };
 
