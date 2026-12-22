@@ -11,8 +11,8 @@
     "carta magna"
    ],
    "n": 64,
-   "version": "725d744308",
-   "actualizado": "2026-11-01"
+   "version": "62cbdaebe6",
+   "actualizado": "2026-12-23"
   },
   {
    "ley": "l39",
@@ -25,8 +25,8 @@
     "procedimiento administrativo"
    ],
    "n": 208,
-   "version": "008e894263",
-   "actualizado": "2026-11-01"
+   "version": "fbd0b49369",
+   "actualizado": "2026-12-23"
   },
   {
    "ley": "l40",
@@ -38,8 +38,8 @@
     "sector publico"
    ],
    "n": 262,
-   "version": "9e1350101d",
-   "actualizado": "2026-11-01"
+   "version": "e79cf7f535",
+   "actualizado": "2026-12-23"
   },
   {
    "ley": "trebep",
@@ -54,8 +54,8 @@
     "funcionarios"
    ],
    "n": 153,
-   "version": "79da010d32",
-   "actualizado": "2026-11-26"
+   "version": "23a2570839",
+   "actualizado": "2026-12-23"
   },
   {
    "ley": "lopdgdd",
@@ -69,8 +69,8 @@
     "derechos digitales"
    ],
    "n": 165,
-   "version": "936b8430eb",
-   "actualizado": "2026-12-22"
+   "version": "189bfe5fdb",
+   "actualizado": "2026-12-23"
   },
   {
    "ley": "loi",
@@ -82,8 +82,8 @@
     "3 2007"
    ],
    "n": 106,
-   "version": "3a338f9096",
-   "actualizado": "2026-11-01"
+   "version": "6236a95219",
+   "actualizado": "2026-12-23"
   },
   {
    "ley": "prl",
@@ -97,8 +97,84 @@
     "31 1995"
    ],
    "n": 93,
-   "version": "477211493a",
-   "actualizado": "2026-11-01"
+   "version": "6d1591d08f",
+   "actualizado": "2026-12-23"
+  },
+  {
+   "ley": "lovg",
+   "nombre": "LO 1/2004 de Medidas contra la Violencia de Género",
+   "corto": "Violencia de género",
+   "claves": [
+    "violencia de genero",
+    "violencia",
+    "1 2004"
+   ],
+   "n": 90,
+   "version": "aaf17f98f8",
+   "actualizado": "2026-12-23"
+  },
+  {
+   "ley": "lgtbi",
+   "nombre": "Ley 4/2023, de igualdad de las personas trans y derechos LGTBI",
+   "corto": "LGTBI",
+   "claves": [
+    "lgtbi",
+    "trans",
+    "4 2023"
+   ],
+   "n": 130,
+   "version": "4a60bfcbd3",
+   "actualizado": "2026-12-23"
+  },
+  {
+   "ley": "gobierno",
+   "nombre": "Ley 50/1997, del Gobierno",
+   "corto": "Ley del Gobierno",
+   "claves": [
+    "ley del gobierno",
+    "gobierno",
+    "50 1997"
+   ],
+   "n": 56,
+   "version": "b3a07f1ef6",
+   "actualizado": "2026-12-23"
+  },
+  {
+   "ley": "transparencia",
+   "nombre": "Ley 19/2013, de Transparencia y Buen Gobierno",
+   "corto": "Transparencia",
+   "claves": [
+    "transparencia",
+    "19 2013"
+   ],
+   "n": 62,
+   "version": "653d3b492f",
+   "actualizado": "2026-12-23"
+  },
+  {
+   "ley": "discapacidad",
+   "nombre": "RDL 1/2013, de derechos de las personas con discapacidad",
+   "corto": "Discapacidad",
+   "claves": [
+    "discapacidad",
+    "1 2013"
+   ],
+   "n": 155,
+   "version": "a03b08b94f",
+   "actualizado": "2026-12-23"
+  },
+  {
+   "ley": "lrbrl",
+   "nombre": "Ley 7/1985, de Bases del Régimen Local",
+   "corto": "Régimen local",
+   "claves": [
+    "regimen local",
+    "lrbrl",
+    "7 1985"
+   ],
+   "n": 201,
+   "version": "1f65be3022",
+   "actualizado": "2026-12-23"
   }
  ]
 }

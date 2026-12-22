@@ -491,7 +491,9 @@ function enlaceReto(leyes, nota) {
   return `${WEB}estudiar.html${q.toString() ? "?" + q : ""}`;
 }
 const DE_QUE = { ce: "la Constitución", l39: "la Ley 39/2015", l40: "la Ley 40/2015", trebep: "el TREBEP",
-  lopdgdd: "protección de datos", loi: "la Ley de Igualdad", prl: "prevención de riesgos laborales" };
+  lopdgdd: "protección de datos", loi: "la Ley de Igualdad", prl: "prevención de riesgos laborales",
+  lovg: "violencia de género", lgtbi: "la Ley 4/2023", gobierno: "la Ley del Gobierno", transparencia: "transparencia",
+  discapacidad: "discapacidad", lrbrl: "régimen local" };
 function deQue(leyes) {
   return leyes.length === 1 ? DE_QUE[leyes[0]] || ley(leyes[0]).corto : "la parte general";
 }
