@@ -215,3 +215,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .fallo { margin: 10px 0 0; font-size: 15px; }
 .fallo a { color: var(--tenue); }
 @media (max-width: 480px) { .barra .derecha .etiqueta.beta { display: none; } }
+
+/* fichas de convocatoria */
+.datos-convocatoria dt { font-weight: 700; margin-top: .7rem; }
+.datos-convocatoria dd { margin: 0; }
+.temario-convocatoria li { margin-bottom: 1rem; }
+.temario-convocatoria small { display: block; margin-top: .25rem; opacity: .85; }
+.temario-convocatoria .etiqueta { margin-right: .3rem; white-space: nowrap; }
