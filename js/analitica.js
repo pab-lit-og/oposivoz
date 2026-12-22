@@ -5,7 +5,7 @@
 // Para encenderla: pega el código de la web en GoatCounter (el «xxx» de xxx.goatcounter.com) y publica.
 // Para ver los eventos en la consola sin cuenta: localStorage.setItem("oposivoz.medir", "consola")
 self.OPOSIVOZ_ANALITICA = {
-  "codigo": "",
+  "codigo": "pablitog",
   "dominio": "pab-lit-og.github.io"
 };
 
